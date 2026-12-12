@@ -1,8 +1,9 @@
+/* ── 색 규칙: 파란색 하나 + 회색 계열만 쓴다 ── */
 :root {
-  --blue-700: #1d4ed8;
-  --blue-600: #2563eb;
-  --blue-100: #dbeafe;
-  --blue-50: #eff6ff;
+  --blue-700: #1d4ed8;   /* 진한 파랑: 선택됨, 강조 */
+  --blue-600: #2563eb;   /* 대표 파랑: 버튼, 번호, 마커 */
+  --blue-100: #dbeafe;   /* 연한 파랑: 배지 배경 */
+  --blue-50: #eff6ff;    /* 아주 연한 파랑: 마우스 올림 */
   --ink: #0f172a;
   --muted: #475569;
   --line: #e2e8f0;
@@ -26,11 +27,11 @@ body {
   color: #fff;
   padding: 56px 20px 64px;
 }
-.hero-inner { max-width: 880px; margin: 0 auto; }
+.hero-inner { max-width: 1080px; margin: 0 auto; }
 .title { margin: 0; font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -0.02em; }
 .intro { margin: 8px 0 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); opacity: 0.95; }
 
-.main { max-width: 880px; margin: -28px auto 0; padding: 0 20px 48px; }
+.main { max-width: 1080px; margin: -28px auto 0; padding: 0 20px 48px; }
 
 .section-title { font-size: 1rem; margin: 0 0 12px; color: var(--ink); }
 
@@ -60,36 +61,49 @@ body {
 .chip[aria-pressed="true"] { background: var(--blue-600); color: #fff; }
 
 .chip:focus-visible,
-.card-link:focus-visible {
+.card-link:focus-visible,
+.map-btn:focus-visible {
   outline: 3px solid #93c5fd;
   outline-offset: 2px;
 }
 
-/* 안내 문구 */
-.results { margin-top: 28px; }
+/* 카드(왼쪽) + 지도(오른쪽) */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 28px;
+}
+
 .status { margin: 0 0 16px; color: var(--muted); }
 .status.error { color: #b91c1c; }
 
 /* 장소 카드 */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
 }
 .card {
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37, 99, 235, 0.14); }
+.card.is-active {
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.card-head { display: flex; align-items: center; gap: 10px; }
 .card-kind {
-  align-self: flex-start;
   background: var(--blue-100);
   color: #1e40af;
   font-size: 0.8rem;
@@ -97,17 +111,81 @@ body {
   padding: 2px 10px;
   border-radius: 999px;
 }
-.card-name { margin: 0; font-size: 1.25rem; }
+.card-name { margin: 0; font-size: 1.2rem; }
 .card-desc { margin: 0; color: var(--muted); flex: 1; }
-.card-link {
-  align-self: flex-start;
+
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.map-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--blue-600);
+  background: #fff;
   color: var(--blue-700);
-  font-size: 0.9rem;
+  cursor: pointer;
+}
+.map-btn:hover { background: var(--blue-50); }
+.card-link {
+  color: var(--blue-700);
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   border-bottom: 1.5px solid currentColor;
 }
 .card-link:hover { color: var(--blue-600); }
+
+/* 번호 원: 카드와 지도 마커가 같은 모양 */
+.card-num,
+.pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--blue-600);
+  color: #fff;
+  font-weight: 700;
+}
+.card-num { width: 28px; height: 28px; font-size: 0.9rem; flex: none; }
+
+/* 지도 */
+.map-wrap { position: sticky; top: 16px; }
+#map {
+  height: clamp(320px, 70vh, 560px);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.10);
+  isolation: isolate;
+  background: var(--blue-50);
+}
+.map-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pin-wrap { background: none; border: 0; }
+.pin {
+  width: 32px;
+  height: 32px;
+  font-size: 0.95rem;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s, background-color 0.15s;
+}
+.pin-dot { width: 14px; height: 14px; }
+.pin.is-active {
+  background: var(--blue-700);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.3), 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+.popup-name { display: block; font-size: 1rem; color: var(--ink); }
+.popup-kind { color: var(--blue-700); font-size: 0.8rem; font-weight: 700; }
 
 .footer {
   text-align: center;
@@ -116,7 +194,15 @@ body {
   padding: 0 20px 40px;
 }
 
+/* 좁은 화면: 지도를 카드 위로 */
+@media (max-width: 899px) {
+  .layout { grid-template-columns: 1fr; }
+  .map-wrap { order: -1; position: static; }
+  #map { height: 320px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .chip, .card { transition: none; }
+  .chip, .card, .pin { transition: none; }
   .card:hover { transform: none; }
+  .pin.is-active { transform: none; }
 }

@@ -6,98 +6,126 @@
       "name": "경복궁",
       "desc": "조선 5대 궁궐 중 가장 큰 궁궐",
       "kind": "궁궐",
-      "source": "https://english.seoul.go.kr/service/amusement/traditional-culture/2-five-palaces/"
+      "source": "https://english.seoul.go.kr/service/amusement/traditional-culture/2-five-palaces/",
+      "lat": 37.5799,
+      "lng": 126.9768
     },
     {
       "region": "서울",
       "name": "창덕궁",
       "desc": "유네스코 세계유산으로 지정된 조선 궁궐",
       "kind": "궁궐",
-      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=94399"
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=94399",
+      "lat": 37.5794,
+      "lng": 126.9928
     },
     {
       "region": "서울",
       "name": "남산서울타워",
       "desc": "남산 정상에서 서울을 한눈에 보는 전망대",
       "kind": "전망대",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=88026"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=88026",
+      "lat": 37.5512,
+      "lng": 126.9883
     },
     {
       "region": "서울",
       "name": "국립중앙박물관",
       "desc": "한국 역사와 문화를 한곳에서 보는 박물관",
       "kind": "박물관",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891",
+      "lat": 37.5239,
+      "lng": 126.9803
     },
     {
       "region": "서울",
       "name": "북촌한옥마을",
       "desc": "경복궁과 창덕궁 사이의 전통 한옥 마을",
       "kind": "한옥마을",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97932"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97932",
+      "lat": 37.5831,
+      "lng": 126.9836
     },
     {
       "region": "부산",
       "name": "해운대해수욕장",
       "desc": "고층 건물과 맞닿은 부산 대표 해수욕장",
       "kind": "해변",
-      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=111053"
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=111053",
+      "lat": 35.1586,
+      "lng": 129.1605
     },
     {
       "region": "부산",
       "name": "감천문화마을",
       "desc": "산비탈을 따라 벽화와 골목이 이어진 마을",
       "kind": "마을",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72894"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72894",
+      "lat": 35.097,
+      "lng": 129.009
     },
     {
       "region": "부산",
       "name": "태종대",
       "desc": "바다를 향한 절벽과 등대가 있는 해안 공원",
       "kind": "공원",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110962",
+      "lat": 35.05,
+      "lng": 129.0831
     },
     {
       "region": "부산",
       "name": "해동용궁사",
       "desc": "바닷가 절벽 위에 자리한 해안 사찰",
       "kind": "사찰",
-      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618"
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618",
+      "lat": 35.1883,
+      "lng": 129.2233
     },
     {
       "region": "강릉",
       "name": "경포해변",
       "desc": "소나무 숲이 감싼 강릉 최대 해변",
       "kind": "해변",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111055"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111055",
+      "lat": 37.8057,
+      "lng": 128.9108
     },
     {
       "region": "강릉",
       "name": "안목해변",
       "desc": "바다 앞 카페가 늘어선 강릉 커피거리",
       "kind": "해변",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=77692"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=77692",
+      "lat": 37.7705,
+      "lng": 128.9521
     },
     {
       "region": "강릉",
       "name": "오죽헌",
       "desc": "율곡 이이가 태어난 조선 시대 보물 고택",
       "kind": "고택",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110674"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110674",
+      "lat": 37.7786,
+      "lng": 128.8778
     },
     {
       "region": "강릉",
       "name": "선교장",
       "desc": "국가민속문화유산인 조선 시대 상류층 가옥",
       "kind": "고택",
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109336"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109336",
+      "lat": 37.7867,
+      "lng": 128.8851
     },
     {
       "region": "강릉",
       "name": "정동진",
       "desc": "일출 명소로 유명한 동해안 해변",
       "kind": "해변",
-      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=89955"
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=89955",
+      "lat": 37.6919,
+      "lng": 129.0327
     }
   ]
 }
