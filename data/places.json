@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주도"],
+  "regions": ["서울", "부산", "강릉", "경기도 수원시", "제주도"],
   "places": [
     {
       "region": "서울",
@@ -126,6 +126,51 @@
       "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=89955",
       "lat": 37.6919,
       "lng": 129.0327
+    },
+    {
+      "region": "경기도 수원시",
+      "name": "수원화성",
+      "desc": "정조가 쌓은 5.7km 성곽, 유네스코 세계유산",
+      "kind": "성곽",
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=188180",
+      "lat": 37.2868,
+      "lng": 127.0114
+    },
+    {
+      "region": "경기도 수원시",
+      "name": "화성행궁",
+      "desc": "정조가 머물던 조선 시대 임시 궁궐",
+      "kind": "궁궐",
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109307",
+      "lat": 37.2822,
+      "lng": 127.0141
+    },
+    {
+      "region": "경기도 수원시",
+      "name": "장안문",
+      "desc": "수원화성의 북쪽 정문인 성문",
+      "kind": "성문",
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108756",
+      "lat": 37.2889,
+      "lng": 127.0142
+    },
+    {
+      "region": "경기도 수원시",
+      "name": "팔달문",
+      "desc": "수원화성의 남쪽 성문, 해 진 뒤 야경이 좋은 곳",
+      "kind": "성문",
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=108767",
+      "lat": 37.2776,
+      "lng": 127.0168
+    },
+    {
+      "region": "경기도 수원시",
+      "name": "광교호수공원",
+      "desc": "국내 도심에서 가장 큰 호수공원",
+      "kind": "공원",
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=176170",
+      "lat": 37.2833,
+      "lng": 127.0685
     }
   ]
 }
