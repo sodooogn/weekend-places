@@ -28,7 +28,7 @@ body {
   padding: 56px 20px 64px;
 }
 .hero-inner { max-width: 1080px; margin: 0 auto; }
-.title { margin: 0; font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -0.02em; }
+.title { margin: 0; font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -0.02em; word-break: keep-all; text-wrap: balance; }
 .intro { margin: 8px 0 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); opacity: 0.95; }
 
 .main { max-width: 1080px; margin: -28px auto 0; padding: 0 20px 48px; }
