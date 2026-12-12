@@ -1,14 +1,19 @@
-/* ── 색 규칙: 파란색 하나 + 회색 계열만 쓴다 ── */
+/* ── 색 규칙: 연한 하늘색 하나 + 남색 글자만 쓴다 ── */
+/* 연한 색 위에는 짙은 남색 글자를, 흰 바탕에는 조금 진한 파랑 글자를 올려서 대비 4.5 이상을 지킨다 */
 :root {
-  --blue-700: #1d4ed8;   /* 진한 파랑: 선택됨, 강조 */
-  --blue-600: #2563eb;   /* 대표 파랑: 버튼, 번호, 마커 */
-  --blue-100: #dbeafe;   /* 연한 파랑: 배지 배경 */
-  --blue-50: #eff6ff;    /* 아주 연한 파랑: 마우스 올림 */
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --bg: #f8fafc;
-  --radius: 14px;
+  --sky-50: #f0f9ff;     /* 아주 연한 하늘색: 마우스 올림, 지도 바탕 */
+  --sky-100: #e0f2fe;    /* 연한 하늘색: 배지 배경 */
+  --sky-200: #bae6fd;    /* 하늘색: 카드·상자 테두리 */
+  --sky-300: #7dd3fc;    /* 맨 위 영역 */
+  --sky-400: #38bdf8;    /* 대표 하늘색: 선택된 버튼, 번호, 마커 (남색 글자를 올림) */
+  --sky-700: #0369a1;    /* 진한 파랑: 링크·버튼 글자, 선택된 마커 */
+  --sky-800: #075985;    /* 더 진한 파랑: 배지 글자 */
+  --navy: #082f49;       /* 짙은 남색: 연한 하늘색 위의 글자 */
+  --ink: #0f2a3d;        /* 글자 */
+  --muted: #3f5a6e;      /* 보조 글자 */
+  --bg: #f4fbff;         /* 바탕: 아주 연한 하늘색 */
+  --radius: 22px;
+  --shadow: rgba(3, 105, 161, 0.16);
 }
 
 * { box-sizing: border-box; }
@@ -21,19 +26,57 @@ body {
   line-height: 1.6;
 }
 
-/* 맨 위 영역 */
+/* 맨 위 영역: 둥근 아래 모서리 + 눈송이 */
 .hero {
-  background: linear-gradient(160deg, var(--blue-600), var(--blue-700));
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.55), transparent 42%),
+    linear-gradient(160deg, var(--sky-200), var(--sky-300));
+  color: var(--navy);
+  padding: 56px 20px 92px;
+  border-radius: 0 0 40px 40px;
+}
+.hero::before {
+  content: "❄ ✦ ❄";
+  content: "❄ ✦ ❄" / "";
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-size: 1.5rem;
+  letter-spacing: 0.4em;
   color: #fff;
-  padding: 56px 20px 64px;
+  opacity: 0.95;
+  pointer-events: none;
+  animation: drift 5s ease-in-out infinite alternate;
 }
 .hero-inner { max-width: 1080px; margin: 0 auto; }
-.title { margin: 0; font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -0.02em; word-break: keep-all; text-wrap: balance; }
-.intro { margin: 8px 0 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); opacity: 0.95; }
+.title {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.title::after {
+  content: " ⛄";
+  content: " ⛄" / "";
+}
+.intro {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+}
 
-.main { max-width: 1080px; margin: -28px auto 0; padding: 0 20px 48px; }
+/* 맨 위 영역과 살짝 겹치게 올리되, 영역 위로 그려지도록 position을 준다 */
+.main { position: relative; z-index: 1; max-width: 1080px; margin: -64px auto 0; padding: 0 20px 48px; }
 
-.section-title { font-size: 1rem; margin: 0 0 12px; color: var(--ink); }
+/* 제목 줄은 맨 위 영역 안쪽에 걸쳐 있다 */
+.section-title { font-size: 1rem; margin: 0 0 12px; color: var(--navy); }
 
 /* 지역 선택 버튼 */
 .chips {
@@ -41,29 +84,37 @@ body {
   flex-wrap: wrap;
   gap: 10px;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 2px solid var(--sky-200);
   border-radius: var(--radius);
   padding: 16px;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.10);
+  box-shadow: 0 8px 24px var(--shadow);
 }
 .chip {
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   padding: 8px 20px;
   border-radius: 999px;
-  border: 1.5px solid var(--blue-600);
+  border: 2px solid var(--sky-700);
   background: #fff;
-  color: var(--blue-700);
+  color: var(--sky-700);
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.chip:hover { background: var(--blue-50); }
-.chip[aria-pressed="true"] { background: var(--blue-600); color: #fff; }
+.chip:hover { background: var(--sky-50); transform: translateY(-2px) rotate(-1.5deg); }
+.chip[aria-pressed="true"] { background: var(--sky-400); color: var(--navy); transform: scale(1.05); }
+
+/* 지역마다 작은 그림 (장식이라 화면 읽기 프로그램은 읽지 않음) */
+.chip[data-region]::before { margin-right: 6px; }
+.chip[data-region="서울"]::before { content: "🏯"; content: "🏯" / ""; }
+.chip[data-region="부산"]::before { content: "🌊"; content: "🌊" / ""; }
+.chip[data-region="강릉"]::before { content: "☕"; content: "☕" / ""; }
+.chip[data-region="경기도 수원시"]::before { content: "🏰"; content: "🏰" / ""; }
+.chip[data-region="제주도"]::before { content: "🍊"; content: "🍊" / ""; }
 
 .chip:focus-visible,
 .card-link:focus-visible,
 .map-btn:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--sky-700);
   outline-offset: 2px;
 }
 
@@ -76,42 +127,45 @@ body {
   margin-top: 28px;
 }
 
-.status { margin: 0 0 16px; color: var(--muted); }
+.status { margin: 0 0 16px; color: var(--muted); font-weight: 600; }
+.status::before { content: "✨ "; content: "✨ " / ""; }
 .status.error { color: #b91c1c; }
+.status.error::before { content: "😢 "; content: "😢 " / ""; }
 
 /* 장소 카드 */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .card {
   background: #fff;
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--sky-200);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  box-shadow: 0 3px 8px rgba(3, 105, 161, 0.08);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-.card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37, 99, 235, 0.14); }
+.card:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 12px 26px var(--shadow); }
 .card.is-active {
-  border-color: var(--blue-600);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  border-color: var(--sky-700);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35);
 }
 
 .card-head { display: flex; align-items: center; gap: 10px; }
 .card-kind {
-  background: var(--blue-100);
-  color: #1e40af;
+  background: var(--sky-100);
+  color: var(--sky-800);
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 2px 10px;
+  padding: 2px 12px;
   border-radius: 999px;
 }
-.card-name { margin: 0; font-size: 1.2rem; }
+.card-name { margin: 0; font-size: 1.2rem; font-weight: 800; }
 .card-desc { margin: 0; color: var(--muted); flex: 1; }
 
 .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
@@ -119,22 +173,24 @@ body {
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
-  padding: 4px 12px;
+  padding: 4px 14px;
   border-radius: 999px;
-  border: 1.5px solid var(--blue-600);
+  border: 2px solid var(--sky-700);
   background: #fff;
-  color: var(--blue-700);
+  color: var(--sky-700);
   cursor: pointer;
+  transition: background-color 0.15s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.map-btn:hover { background: var(--blue-50); }
+.map-btn::before { content: "📍 "; content: "📍 " / ""; }
+.map-btn:hover { background: var(--sky-50); transform: scale(1.06); }
 .card-link {
-  color: var(--blue-700);
+  color: var(--sky-700);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1.5px solid currentColor;
+  border-bottom: 2px dotted currentColor;
 }
-.card-link:hover { color: var(--blue-600); }
+.card-link:hover { color: var(--sky-800); }
 
 /* 번호 원: 카드와 지도 마커가 같은 모양 */
 .card-num,
@@ -143,21 +199,21 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--blue-600);
-  color: #fff;
-  font-weight: 700;
+  background: var(--sky-400);
+  color: var(--navy);
+  font-weight: 800;
 }
-.card-num { width: 28px; height: 28px; font-size: 0.9rem; flex: none; }
+.card-num { width: 30px; height: 30px; font-size: 0.95rem; flex: none; box-shadow: 0 2px 0 var(--sky-700); }
 
 /* 지도 */
 .map-wrap { position: sticky; top: 16px; }
 #map {
   height: clamp(320px, 70vh, 560px);
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.10);
+  border-radius: 28px;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 24px var(--shadow), 0 0 0 2px var(--sky-200);
   isolation: isolate;
-  background: var(--blue-50);
+  background: var(--sky-50);
 }
 .map-fallback {
   display: flex;
@@ -173,25 +229,37 @@ body {
   width: 32px;
   height: 32px;
   font-size: 0.95rem;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
-  transition: transform 0.15s, background-color 0.15s;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(8, 47, 73, 0.4);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s;
 }
 .pin-dot { width: 14px; height: 14px; }
 .pin.is-active {
-  background: var(--blue-700);
-  transform: scale(1.2);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.3), 0 2px 6px rgba(15, 23, 42, 0.35);
+  background: var(--sky-700);
+  color: #fff;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.5), 0 2px 6px rgba(8, 47, 73, 0.4);
 }
 
 .popup-name { display: block; font-size: 1rem; color: var(--ink); }
-.popup-kind { color: var(--blue-700); font-size: 0.8rem; font-weight: 700; }
+.popup-kind { color: var(--sky-800); font-size: 0.8rem; font-weight: 700; }
 
 .footer {
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;
   padding: 0 20px 40px;
+}
+.footer p::before { content: "❄️ "; content: "❄️ " / ""; }
+
+/* 살짝 움직이는 효과 */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(6px); }
 }
 
 /* 좁은 화면: 지도를 카드 위로 */
@@ -208,13 +276,16 @@ body {
     align-items: center;
     min-height: 44px;
     border-bottom: 0;
-    text-decoration: underline;
+    text-decoration: underline dotted;
     text-underline-offset: 3px;
   }
 }
 
+/* 움직임이 불편한 사람을 위해 모든 움직임 끄기 */
 @media (prefers-reduced-motion: reduce) {
-  .chip, .card, .pin { transition: none; }
-  .card:hover { transform: none; }
+  .chip, .card, .pin, .map-btn { transition: none; }
+  .card, .hero::before { animation: none; }
+  .card:hover, .chip:hover, .map-btn:hover { transform: none; }
+  .chip[aria-pressed="true"] { transform: none; }
   .pin.is-active { transform: none; }
 }
