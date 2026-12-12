@@ -199,6 +199,18 @@ body {
   .layout { grid-template-columns: 1fr; }
   .map-wrap { order: -1; position: static; }
   #map { height: 320px; }
+
+  /* 손가락으로 누르기 쉽게: 버튼·링크 높이를 44px 이상으로 */
+  .chip,
+  .map-btn { min-height: 44px; }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
