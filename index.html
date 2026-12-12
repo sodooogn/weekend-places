@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스키장</title>
+  <meta name="description" content="이번 주말, 어디갈지 고민될때">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="title">스키장</h1>
+      <p class="intro">이번 주말, 어디갈지 고민될때</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section aria-labelledby="region-heading">
+      <h2 id="region-heading" class="section-title">지역을 골라 보세요</h2>
+      <div id="regions" class="chips" role="group" aria-labelledby="region-heading"></div>
+    </section>
+
+    <section aria-live="polite" class="results">
+      <p id="status" class="status">불러오는 중…</p>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>장소 정보는 각 카드의 출처 링크에서 확인할 수 있어요.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
